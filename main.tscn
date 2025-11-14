@@ -1,0 +1,72 @@
+[gd_scene load_steps=7 format=3 uid="uid://crq3juiwppyql"]
+
+[ext_resource type="Texture2D" uid="uid://c6218wvmhxfap" path="res://assets/backgrounds/backgroung 1.jpg" id="1_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://dqlf88302q3mf" path="res://player.tscn" id="1_h2yge"]
+[ext_resource type="Texture2D" uid="uid://bpipydtv60kbe" path="res://assets/Gemini_Generated_Image_q3kuvbq3kuvbq3ku-removebg-preview.png" id="7_272bh"]
+[ext_resource type="Texture2D" uid="uid://cvx4apwt37pr0" path="res://assets/Earth_long.png" id="8_5vw27"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5vw27"]
+size = Vector2(223, 433)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kek77"]
+size = Vector2(6111, 139)
+
+[node name="root node" type="Node2D"]
+
+[node name="Backgroung1" type="Sprite2D" parent="."]
+position = Vector2(-576.00037, -1019.00037)
+scale = Vector2(12.041016, 8.795898)
+texture = ExtResource("1_1bvp3")
+
+[node name="player" parent="." instance=ExtResource("1_h2yge")]
+position = Vector2(-568, -169)
+
+[node name="Portal_To_Map1" type="Area2D" parent="."]
+position = Vector2(1676, -100)
+
+[node name="Sprite2D" type="Sprite2D" parent="Portal_To_Map1"]
+position = Vector2(-1023, -9)
+texture = ExtResource("7_272bh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Portal_To_Map1"]
+position = Vector2(-1040, -70)
+shape = SubResource("RectangleShape2D_5vw27")
+
+[node name="Portal_To_Map2" type="Area2D" parent="."]
+position = Vector2(1746, -29)
+
+[node name="Sprite2D" type="Sprite2D" parent="Portal_To_Map2"]
+position = Vector2(-513, -113)
+texture = ExtResource("7_272bh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Portal_To_Map2"]
+position = Vector2(-506, -128)
+shape = SubResource("RectangleShape2D_5vw27")
+
+[node name="Portal_Kill" type="Area2D" parent="."]
+position = Vector2(-347, -154)
+
+[node name="Sprite2D" type="Sprite2D" parent="Portal_Kill"]
+position = Vector2(451, 34)
+texture = ExtResource("7_272bh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Portal_Kill"]
+position = Vector2(442, 30)
+shape = SubResource("RectangleShape2D_5vw27")
+
+[node name="floor" type="StaticBody2D" parent="."]
+position = Vector2(-726, 726)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="floor"]
+position = Vector2(1092.5, -546)
+shape = SubResource("RectangleShape2D_kek77")
+
+[node name="Sprite2D" type="Sprite2D" parent="floor"]
+position = Vector2(1068, -556.00006)
+scale = Vector2(23.71875, 3.4375)
+texture = ExtResource("8_5vw27")
+
+[connection signal="body_entered" from="Portal_To_Map1" to="player" method="_on_portal_to_map_1_body_entered"]
+[connection signal="body_entered" from="Portal_To_Map2" to="player" method="_on_portal_to_map_2_body_entered"]
+[connection signal="body_entered" from="Portal_Kill" to="player" method="_on_portal_kill_body_entered"]

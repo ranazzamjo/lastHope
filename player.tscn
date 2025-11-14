@@ -1,0 +1,68 @@
+[gd_scene load_steps=9 format=3 uid="uid://dqlf88302q3mf"]
+
+[ext_resource type="Script" uid="uid://cxvf7x4fqbsn4" path="res://player.gd" id="1_2hs0m"]
+[ext_resource type="Texture2D" uid="uid://d1rxx1ghectwb" path="res://assets/sprites/player/idle side.png" id="2_1jxqw"]
+[ext_resource type="Texture2D" uid="uid://bmv77rj5kmkfw" path="res://assets/sprites/player/jump/1.png" id="3_dw050"]
+[ext_resource type="Texture2D" uid="uid://dyyv2j23w2ukf" path="res://assets/sprites/player/4.png" id="4_b26j0"]
+[ext_resource type="Texture2D" uid="uid://by5wt238vx3q" path="res://assets/sprites/player/3.png" id="5_n7ghd"]
+[ext_resource type="Texture2D" uid="uid://b1ohdtr8ojrc2" path="res://assets/sprites/player/2.png" id="6_nvl01"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4c57u"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_1jxqw")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_dw050")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_b26j0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_n7ghd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_nvl01")
+}],
+"loop": true,
+"name": &"run",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7mycd"]
+radius = 254.38673
+height = 959.49896
+
+[node name="player" type="CharacterBody2D" groups=["player"]]
+safe_margin = 1.0
+script = ExtResource("1_2hs0m")
+speed = 800.0
+jump_velocity = -1000.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(4.5, 12.5)
+scale = Vector2(0.32013693, 0.26754287)
+sprite_frames = SubResource("SpriteFrames_4c57u")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(4.5, 12.5)
+scale = Vector2(0.2928612, 0.28214625)
+shape = SubResource("CapsuleShape2D_7mycd")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(30, -135)
+zoom = Vector2(0.6, 0.6)
+position_smoothing_enabled = true
+rotation_smoothing_enabled = true

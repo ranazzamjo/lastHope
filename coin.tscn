@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3 uid="uid://bwfjoj77ency6"]
+
+[ext_resource type="Script" uid="uid://darsk1vnn5iwj" path="res://coin.gd" id="1_0t63x"]
+[ext_resource type="Texture2D" uid="uid://dyj181tia2bko" path="res://assets/Gemini_Generated_Image_1tsbb81tsbb81tsb-removebg-preview.png" id="2_v7riw"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pdq0q"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_v7riw")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_w14il"]
+radius = 21.213203
+
+[node name="coin" type="Area2D" groups=["coins"]]
+script = ExtResource("1_0t63x")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(97.75, 62.999996)
+scale = Vector2(0.133, 0.12800002)
+sprite_frames = SubResource("SpriteFrames_pdq0q")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(98, 63)
+shape = SubResource("CircleShape2D_w14il")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
